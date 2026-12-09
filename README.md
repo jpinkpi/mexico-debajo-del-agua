@@ -107,3 +107,11 @@ python src/build_state_panel_v2.py
 Las carpetas `data/` y `outputs/` estan excluidas de Git.
 Clonar el repositorio no descarga las fuentes ni los resultados.
 La descarga de las fuentes aun debe documentarse.
+
+## Data Documentation
+
+For variable definitions, measurement units,
+indicator codes and official data sources,
+see the [Data Dictionary](docs/data_dictionary.md).
+
+
