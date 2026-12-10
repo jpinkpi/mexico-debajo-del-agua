@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import requests
 
@@ -63,6 +64,15 @@ if __name__ == "__main__":
     incompletas = macro.loc[macro.isna().any(axis=1)]
     if not incompletas.empty:
         raise ValueError("Hay observaciones faltantes:\n" + incompletas.to_string(index=False))
+
+        # Guardar datos procesados
+    os.makedirs("data/processed", exist_ok=True)
+
+    output_path = "data/processed/mexico_macro_anual_1994_2025.csv"
+
+    macro.to_csv(output_path, index=False, encoding="utf-8")
+
+    print(f"\nArchivo guardado correctamente: {output_path}")
 
     print(f"\nTabla validada: {len(macro)} años únicos × {len(series)} indicadores")
     print(macro.tail(3).to_string(index=False))
