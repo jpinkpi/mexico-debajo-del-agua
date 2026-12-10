@@ -20,8 +20,18 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Resultados
-outputs/
+# Generated outputs
+outputs/*
+
+# UMBRAL - Published research figures
+!outputs/figures/
+outputs/figures/*
+
+!outputs/figures/macro_wdi_dashboard.png
+!outputs/figures/macro_wdi_analysis_dashboard.png
+!outputs/figures/MDA_comercio_internacional_integracion.png
+!outputs/figures/MDA_transformacion_productiva.png
+!outputs/figures/MDA_divergencia_economica.png
 
 # Sistema y editores
 .vscode/
