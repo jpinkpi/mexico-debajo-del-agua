@@ -193,3 +193,45 @@ Estos valores no deben sustituirse automáticamente por cero.
 - La apertura comercial mide la intensidad del intercambio internacional respecto al tamaño de la economía.
 - La inversión extranjera directa constituye un flujo de inversión y no un componente directo de la balanza comercial.
 - Los valores faltantes deben conservarse como tales y no sustituirse automáticamente por cero.
+
+
+## Indicadores comerciales derivados
+
+**Script:** `src/analyze_trade_wdi.py`
+
+**Fuente:** Elaboración propia con datos del Banco Mundial (WDI).
+
+**Archivo:** `data/processed/trade_wdi_indicadores_derivados.csv`
+
+| Variable | Unidad | Método de cálculo |
+|---|---|---|
+| `saldo_comercial_usd` | USD corrientes | Exportaciones menos importaciones. |
+| `intercambio_comercial_usd` | USD corrientes | Exportaciones más importaciones. |
+| `saldo_comercial_mmd_usd` | Miles de millones de USD | Saldo comercial dividido entre 10⁹. |
+| `intercambio_comercial_mmd_usd` | Miles de millones de USD | Intercambio comercial dividido entre 10⁹. |
+| `saldo_comercial_pct_pib` | % del PIB | Exportaciones respecto al PIB menos importaciones respecto al PIB. |
+| `cobertura_comercial_pct` | % | Exportaciones divididas entre importaciones, multiplicadas por 100. |
+| `saldo_comercial_relativo_pct` | % | Saldo comercial dividido entre intercambio comercial total, multiplicado por 100. |
+| `exportaciones_reales_indice_1994` | Índice | Exportaciones reales normalizadas con base 1994 = 100. |
+| `importaciones_reales_indice_1994` | Índice | Importaciones reales normalizadas con base 1994 = 100. |
+| `crecimiento_exportaciones_nominales_pct` | % anual | Variación interanual de las exportaciones nominales. |
+| `crecimiento_importaciones_nominales_pct` | % anual | Variación interanual de las importaciones nominales. |
+| `crecimiento_exportaciones_mm5_pct` | % | Media móvil retrospectiva de cinco años del crecimiento real exportador. |
+| `crecimiento_importaciones_mm5_pct` | % | Media móvil retrospectiva de cinco años del crecimiento real importador. |
+
+### Archivos estadísticos complementarios
+
+- `outputs/tables/trade_wdi_correlaciones.csv`: matriz de correlación de Pearson entre indicadores comerciales.
+- `outputs/tables/trade_wdi_resumen.csv`: valores iniciales y finales, crecimiento acumulado y tasa anual compuesta de exportaciones e importaciones.
+
+### Consideraciones metodológicas
+
+Los indicadores comerciales incluyen bienes y servicios. Los valores nominales no deben confundirse con magnitudes reales ajustadas por precios.
+
+La tasa de cobertura y el saldo comercial relativo permiten evaluar el equilibrio comercial independientemente de su magnitud monetaria.
+
+Los valores faltantes generados por diferencias interanuales y medias móviles son consecuencia de las transformaciones matemáticas.
+
+Los indicadores de apertura comercial representan flujos brutos y no miden directamente el valor agregado nacional incorporado a las exportaciones.
+
+Las correlaciones entre indicadores comerciales tienen carácter exploratorio y no demuestran causalidad.
