@@ -6,7 +6,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
-
+from src.visual_theme import (
+    PALETA_MDA as P,
+    apply_mda_theme,
+    add_umbral_signature
+)  
 # 1. Cargar datos macroeconómicos
 
 df = pd.read_csv(
@@ -32,7 +36,7 @@ print(df.isna().sum())
 
 # 3. Configuración visual
 
-plt.style.use("seaborn-v0_8-whitegrid")
+apply_mda_theme()
 
 fig, axes = plt.subplots(
     3, 2,
@@ -72,10 +76,9 @@ for ax, (column, title, unit, chart_type) in zip(
     if chart_type == "bar":
 
         colors = [
-            "#287D78" if value >= 0 else "#C25353"
-            for value in df[column]
-        ]
-
+    P["primary"] if value >= 0 else P["negative"]
+    for value in df[column]
+]
         ax.bar(
             df["anio"],
             df[column],
@@ -90,7 +93,7 @@ for ax, (column, title, unit, chart_type) in zip(
         ax.plot(
             df["anio"],
             df[column],
-            color="#287D78",
+            color=P["primary"],
             linewidth=2,
             marker="o",
             markersize=3
@@ -123,14 +126,14 @@ fig.text(
     f"{df['anio'].min()}–{df['anio'].max()}",
     ha="center",
     fontsize=14,
-    color="#555555"
+    color=P["muted"]
 )
 
 fig.text(
     0.07, 0.025,
     "Fuente: Banco Mundial | World Development Indicators",
     fontsize=10,
-    color="gray"
+    color=P["muted"]
 )
 
 fig.subplots_adjust(
@@ -147,7 +150,7 @@ fig.subplots_adjust(
 # 6. Exportar visualización
 
 os.makedirs("outputs/figures", exist_ok=True)
-
+add_umbral_signature(fig, "MDA-01")
 fig.savefig(
     "outputs/figures/macro_wdi_dashboard.png",
     dpi=300,
